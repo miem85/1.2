@@ -35,9 +35,9 @@
           <ul>
             <li><a href="index.html">Startsida</a></li>
             <li>
-              <a href="bildredigering.html" aria-current="page"
-                >Bildredigering</a
-              >
+              <a href="bildredigering.html" aria-current="page">
+                Bildredigering
+              </a>
             </li>
             <li><a href="om-mig.html">Om mig</a></li>
           </ul>
@@ -63,22 +63,42 @@
           <h2 id="image-one-title">1. Färger vid kanalen</h2>
 
           <!-- Original och redigerad bild visas sida vid sida -->
+          <!-- WebP används med JPEG som fallback -->
           <div class="comparison-grid">
             <figure class="comparison-image">
-              <img
-                src="images/bilserie007.jpg"
-                alt="Originalfotografi av färgglada hus och båtar vid en kanal"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/webp" srcset="images/bilserie007.webp" />
+                <img
+                  src="images/bilserie007.jpg"
+                  alt="Originalfotografi av färgglada hus och båtar vid en kanal"
+                  width="2048"
+                  height="1897"
+                  loading="lazy"
+                />
+              </picture>
               <figcaption>Originalbild</figcaption>
             </figure>
 
             <figure class="comparison-image">
-              <img
-                src="images/bildserie001.jpeg"
-                alt="Redigerat fotografi med justerad färgbalans, ljus och kontrast"
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/bildserie001_m.webp  800w,
+                    images/bildserie001.webp   1600w
+                  "
+                  sizes="(min-width: 1232px) 588px,
+                         (min-width: 700px) calc((100vw - 56px) / 2),
+                         calc(100vw - 32px)"
+                />
+                <img
+                  src="images/bildserie001.jpeg"
+                  alt="Redigerat fotografi med justerad färgbalans, ljus och kontrast"
+                  width="1600"
+                  height="1482"
+                  loading="lazy"
+                />
+              </picture>
               <figcaption>Redigerad bild</figcaption>
             </figure>
           </div>
@@ -109,20 +129,39 @@
           <!-- Här visas borttagningen av ett störande objekt -->
           <div class="comparison-grid">
             <figure class="comparison-image">
-              <img
-                src="images/bilserie014.jpg"
-                alt="Originalfotografi av en kyrkobyggnad där ett finger skymmer en del av bilden"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/webp" srcset="images/bilserie014.webp" />
+                <img
+                  src="images/bilserie014.jpg"
+                  alt="Originalfotografi av en kyrkobyggnad där ett finger skymmer en del av bilden"
+                  width="1536"
+                  height="2048"
+                  loading="lazy"
+                />
+              </picture>
               <figcaption>Originalbild</figcaption>
             </figure>
 
             <figure class="comparison-image">
-              <img
-                src="images/bildserie002.jpeg"
-                alt="Redigerad kyrkobyggnad där det störande fingret har tagits bort"
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/bildserie002_m.webp 410w,
+                    images/bildserie002.webp   770w
+                  "
+                  sizes="(min-width: 1232px) 588px,
+                         (min-width: 700px) calc((100vw - 56px) / 2),
+                         calc(100vw - 32px)"
+                />
+                <img
+                  src="images/bildserie002.jpeg"
+                  alt="Redigerad kyrkobyggnad där det störande fingret har tagits bort"
+                  width="770"
+                  height="1026"
+                  loading="lazy"
+                />
+              </picture>
               <figcaption>Redigerad bild</figcaption>
             </figure>
           </div>
@@ -153,20 +192,39 @@
           <!-- Här visas färgändringen av en byggnad -->
           <div class="comparison-grid">
             <figure class="comparison-image">
-              <img
-                src="images/bilserie018.jpg"
-                alt="Originalfotografi av sjöbodar vid vattnet före upprätning och färgjustering"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/webp" srcset="images/bilserie018.webp" />
+                <img
+                  src="images/bilserie018.jpg"
+                  alt="Originalfotografi av sjöbodar vid vattnet före upprätning och färgjustering"
+                  width="2048"
+                  height="1308"
+                  loading="lazy"
+                />
+              </picture>
               <figcaption>Originalbild</figcaption>
             </figure>
 
             <figure class="comparison-image">
-              <img
-                src="images/bildserie003.jpeg"
-                alt="Redigerade sjöbodar där en byggnad har ändrats till en varm terrakottafärg"
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/bildserie003_m.webp 1000w,
+                    images/bildserie003.webp   1392w
+                  "
+                  sizes="(min-width: 1232px) 588px,
+                         (min-width: 700px) calc((100vw - 56px) / 2),
+                         calc(100vw - 32px)"
+                />
+                <img
+                  src="images/bildserie003.jpeg"
+                  alt="Redigerade sjöbodar där en byggnad har ändrats till en varm terrakottafärg"
+                  width="1392"
+                  height="663"
+                  loading="lazy"
+                />
+              </picture>
               <figcaption>Redigerad bild</figcaption>
             </figure>
           </div>
@@ -201,8 +259,10 @@
             färgförändring.
           </p>
           <p>
-            Samtliga redigerade fotografier har exporterats i JPEG-format och
-            anpassats för användning på webben.
+            Fotografierna har optimerats för webben genom konvertering till
+            WebP. De redigerade fotografierna finns även i olika storlekar för
+            responsiv bildhantering. JPEG används som fallback för webbläsare
+            som saknar stöd för WebP.
           </p>
           <a href="index.html#galleri" class="button">
             Tillbaka till bildgalleriet
