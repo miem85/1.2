@@ -1,180 +1,256 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ett bildgalleri med fokus på fotografi, färg och digital bildredigering.">
-    <meta name="author" content="Mikael Emanuelsson">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ett bildgalleri med fokus på fotografi, färg och digital bildredigering."
+    />
+    <meta name="author" content="Mikael Emanuelsson" />
 
     <title>Bildgalleri | Startsida</title>
 
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
-    <link rel="stylesheet" href="styles/style.css">
-</head>
-<body>
-
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png" />
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
     <header class="site-header">
-        <div class="container header-content">
+      <div class="container header-content">
+        <!-- Webbplatsens SVG-logotyp -->
+        <a
+          href="index.html"
+          class="logo"
+          aria-label="Bildgalleri, till startsidan"
+        >
+          <img
+            src="images/logo.svg"
+            alt="Bildgalleri"
+            width="240"
+            height="80"
+          />
+        </a>
 
-            <!-- Webbplatsens SVG-logotyp -->
-            <a href="index.html" class="logo" aria-label="Bildgalleri, till startsidan">
-                <img src="images/logo.svg" alt="Bildgalleri" width="240" height="80">
-            </a>
-
-            <nav class="main-nav" aria-label="Huvudnavigation">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Startsida</a></li>
-                    <li><a href="bildredigering.html">Bildredigering</a></li>
-                    <li><a href="om-mig.html">Om mig</a></li>
-                </ul>
-            </nav>
-
-        </div>
+        <nav class="main-nav" aria-label="Huvudnavigation">
+          <ul>
+            <li><a href="index.html" aria-current="page">Startsida</a></li>
+            <li><a href="bildredigering.html">Bildredigering</a></li>
+            <li><a href="om-mig.html">Om mig</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main>
+      <!-- Responsiv headerbild med separat beskärning för mobil -->
+      <!-- Headerbilden prioriteras för att förbättra LCP -->
+      <section class="hero" aria-labelledby="hero-title">
+        <picture class="hero-image">
+          <source
+            media="(max-width: 599px)"
+            srcset="images/header_m.webp"
+            type="image/webp"
+          />
+          <source srcset="images/header.webp" type="image/webp" />
+          <img
+            src="images/header.png"
+            alt=""
+            width="1242"
+            height="699"
+            fetchpriority="high"
+          />
+        </picture>
 
-        <!-- Headerbilden är ett eget fotografi och får sin opacitet via CSS -->
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-image"></div>
+        <div class="container hero-content">
+          <h1 id="hero-title">Fotografi &amp; bildredigering</h1>
+          <p>
+            Ett personligt bildgalleri där färg, ljus och kreativitet står i
+            centrum.
+          </p>
+          <a href="#galleri" class="button">Utforska bildgalleriet</a>
+        </div>
+      </section>
 
-            <div class="container hero-content">
-                <h1 id="hero-title">Fotografi & bildredigering</h1>
-                <p>
-                    Ett personligt bildgalleri där färg, ljus och kreativitet
-                    står i centrum.
-                </p>
-                <a href="#galleri" class="button">Utforska bildgalleriet</a>
-            </div>
-        </section>
+      <section class="introduction" aria-labelledby="intro-title">
+        <div class="container">
+          <h2 id="intro-title">Välkommen till mitt bildgalleri</h2>
 
-        <section class="introduction" aria-labelledby="intro-title">
-            <div class="container">
-                <h2 id="intro-title">Välkommen till mitt bildgalleri</h2>
+          <p>
+            Den här webbplatsen är skapad som en del av laboration 1.2 i kursen
+            Bildbehandling vid Mittuniversitetet. Syftet är att arbeta med
+            digitala fotografier och undersöka hur bildredigering kan förbättra
+            ett motiv.
+          </p>
 
-                <p>
-                    Den här webbplatsen är skapad som en del av laboration 1.2
-                    i kursen Bildbehandling vid Mittuniversitetet.
-                    Syftet är att arbeta med digitala fotografier och
-                    undersöka hur bildredigering kan förbättra ett motiv.
-                </p>
+          <p>
+            Jag har arbetat med bland annat färgkorrigering, ljus, kontrast,
+            beskärning, borttagning av objekt och förändring av färger i
+            fotografier.
+          </p>
 
-                <p>
-                    Jag har arbetat med bland annat färgkorrigering,
-                    ljus, kontrast, beskärning, borttagning av objekt
-                    och förändring av färger i fotografier.
-                </p>
+          <p>
+            Bilderna har redigerats i Photopea och webbplatsen har utvecklats
+            med HTML och CSS i Visual Studio Code.
+          </p>
+        </div>
+      </section>
 
-                <p>
-                    Bilderna har redigerats i Photopea och webbplatsen
-                    har utvecklats med HTML och CSS i Visual Studio Code.
-                </p>
-            </div>
-        </section>
+      <section
+        class="gallery-section"
+        id="galleri"
+        aria-labelledby="gallery-title"
+      >
+        <div class="container">
+          <h2 id="gallery-title">Utvalda fotografier</h2>
+          <p class="section-description">
+            Tre fotografier som har bearbetats med olika
+            bildredigeringstekniker.
+          </p>
 
-        <section class="gallery-section" id="galleri" aria-labelledby="gallery-title">
-            <div class="container">
-
-                <h2 id="gallery-title">Utvalda fotografier</h2>
-                <p class="section-description">
-                    Tre fotografier som har bearbetats med olika
-                    bildredigeringstekniker.
-                </p>
-
-                <!-- Bildserien visas i ett responsivt CSS-grid -->
-                <div class="gallery-grid">
-
-                    <article class="gallery-card">
-                        <img
-                            src="images/bildserie001.jpeg"
-                            alt="Färgglada byggnader och båtar längs en kanal"
-                            loading="lazy"
-                        >
-                        <div class="card-content">
-                            <h3>Färger vid kanalen</h3>
-                            <p>
-                                Ett fotografi där ljus, kontrast och
-                                färgbalans har justerats.
-                            </p>
-                        </div>
-                    </article>
-
-                    <article class="gallery-card">
-                        <img
-                            src="images/bildserie002.jpeg"
-                            alt="Historisk kyrkobyggnad med kupol och varmt färgade fasader"
-                            loading="lazy"
-                        >
-                        <div class="card-content">
-                            <h3>Historisk arkitektur</h3>
-                            <p>
-                                En bild där ett störande objekt har
-                                avlägsnats och färgerna bearbetats.
-                            </p>
-                        </div>
-                    </article>
-
-                    <article class="gallery-card">
-                        <img
-                            src="images/bildserie003.jpeg"
-                            alt="Sjöbodar i olika färger vid vattnet"
-                            loading="lazy"
-                        >
-                        <div class="card-content">
-                            <h3>Sjöbodar vid vattnet</h3>
-                            <p>
-                                Ett fotografi som har rätats upp,
-                                färgkorrigerats och fått en byggnad omfärgad.
-                            </p>
-                        </div>
-                    </article>
-
-                </div>
-
-                <div class="gallery-action">
-                    <a href="bildredigering.html" class="button">
-                        Se bilderna före och efter
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="about-preview" aria-labelledby="about-title">
-            <div class="container about-preview-content">
-
-                <div>
-                    <h2 id="about-title">Om fotografen</h2>
-                    <p>
-                        Jag heter Mikael Emanuelsson och studerar
-                        webbutveckling vid Mittuniversitetet.
-                        Här kombinerar jag mitt intresse för teknik
-                        och kreativt arbete med digital bildbehandling.
-                    </p>
-                    <a href="om-mig.html" class="text-link">Läs mer om mig</a>
-                </div>
-
-                <!-- Porträttet har transparent bakgrund -->
+          <!-- Bildserien visas i ett responsivt CSS-grid -->
+          <!-- WebP används med JPEG som fallback -->
+          <!-- Srcset och sizes anpassar bildvalet efter skärmstorlek -->
+          <div class="gallery-grid">
+            <article class="gallery-card">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/bildserie001_m.webp  800w,
+                    images/bildserie001.webp   1600w
+                  "
+                  sizes="(min-width: 1232px) 384px,
+                                       (min-width: 900px) calc((100vw - 80px) / 3),
+                                       (min-width: 600px) calc((100vw - 56px) / 2),
+                                       calc(100vw - 32px)"
+                />
                 <img
-                    src="images/portrait.png"
-                    alt="Porträtt av Mikael Emanuelsson"
-                    class="about-preview-image"
-                    loading="lazy"
-                >
+                  src="images/bildserie001.jpeg"
+                  alt="Färgglada byggnader och båtar längs en kanal"
+                  width="2000"
+                  height="1853"
+                  loading="lazy"
+                />
+              </picture>
 
-            </div>
-        </section>
+              <div class="card-content">
+                <h3>Färger vid kanalen</h3>
+                <p>
+                  Ett fotografi där ljus, kontrast och färgbalans har justerats.
+                </p>
+              </div>
+            </article>
 
+            <article class="gallery-card">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/bildserie002_m.webp 410w,
+                    images/bildserie002.webp   770w
+                  "
+                  sizes="(min-width: 1232px) 384px,
+                                       (min-width: 900px) calc((100vw - 80px) / 3),
+                                       (min-width: 600px) calc((100vw - 56px) / 2),
+                                       calc(100vw - 32px)"
+                />
+                <img
+                  src="images/bildserie002.jpeg"
+                  alt="Historisk kyrkobyggnad med kupol och varmt färgade fasader"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+              </picture>
+
+              <div class="card-content">
+                <h3>Historisk arkitektur</h3>
+                <p>
+                  En bild där ett störande objekt har avlägsnats och färgerna
+                  bearbetats.
+                </p>
+              </div>
+            </article>
+
+            <article class="gallery-card">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/bildserie003_m.webp 1000w,
+                    images/bildserie003.webp   1392w
+                  "
+                  sizes="(min-width: 1232px) 384px,
+                                       (min-width: 900px) calc((100vw - 80px) / 3),
+                                       (min-width: 600px) calc((100vw - 56px) / 2),
+                                       calc(100vw - 32px)"
+                />
+                <img
+                  src="images/bildserie003.jpeg"
+                  alt="Sjöbodar i olika färger vid vattnet"
+                  width="2000"
+                  height="953"
+                  loading="lazy"
+                />
+              </picture>
+
+              <div class="card-content">
+                <h3>Sjöbodar vid vattnet</h3>
+                <p>
+                  Ett fotografi som har rätats upp, färgkorrigerats och fått en
+                  byggnad omfärgad.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="gallery-action">
+            <a href="bildredigering.html" class="button">
+              Se bilderna före och efter
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-preview" aria-labelledby="about-title">
+        <div class="container about-preview-content">
+          <div>
+            <h2 id="about-title">Om fotografen</h2>
+            <p>
+              Jag heter Mikael Emanuelsson och studerar webbutveckling vid
+              Mittuniversitetet. Här kombinerar jag mitt intresse för teknik och
+              kreativt arbete med digital bildbehandling.
+            </p>
+            <a href="om-mig.html" class="text-link">Läs mer om mig</a>
+          </div>
+
+          <!-- WebP bevarar porträttets transparenta bakgrund -->
+          <!-- PNG används som fallback -->
+          <picture>
+            <source
+              type="image/webp"
+              srcset="images/portrait_m.webp 600w, images/portrait.webp 960w"
+              sizes="(max-width: 352px) calc(100vw - 32px), 320px"
+            />
+            <img
+              src="images/portrait.png"
+              alt="Porträtt av Mikael Emanuelsson"
+              class="about-preview-image"
+              width="960"
+              height="1280"
+              loading="lazy"
+            />
+          </picture>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-content">
-            <p>&copy; 2026 Mikael Emanuelsson</p>
-            <p>Laboration 1.2 | Bildbehandling | Mittuniversitetet</p>
-        </div>
+      <div class="container footer-content">
+        <p>&copy; 2026 Mikael Emanuelsson</p>
+        <p>Laboration 1.2 | Bildbehandling | Mittuniversitetet</p>
+      </div>
     </footer>
-
-</body>
+  </body>
 </html>
